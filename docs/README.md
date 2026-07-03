@@ -1,5 +1,10 @@
 # docsify-shiki
 
+[![](https://data.jsdelivr.com/v1/package/npm/@sy-records/docsify-shiki/badge)](https://www.jsdelivr.com/package/npm/@sy-records/docsify-shiki)
+[![](https://img.shields.io/npm/v/@sy-records/docsify-shiki.svg?style=flat-square)](https://www.npmjs.com/package/@sy-records/docsify-shiki)
+[![](https://img.shields.io/npm/l/@sy-records/docsify-shiki)](https://github.com/sy-records/docsify-shiki/blob/master/LICENSE)
+[![Test](https://github.com/sy-records/docsify-shiki/actions/workflows/test.yml/badge.svg)](https://github.com/sy-records/docsify-shiki/actions/workflows/test.yml)
+
 A docsify plugin for syntax highlighting with [Shiki](https://shiki.style).
 
 Shiki generates inline styles for tokens, so you do not need to load a separate syntax theme CSS file.
@@ -29,7 +34,7 @@ const answer = 42;
 ```
 ````
 
-## Options
+### Options
 
 ```js
 window.$docsify = {
@@ -55,7 +60,7 @@ Available options:
 - `transform`: Function called with each highlighted HTML string before it is inserted.
 - `warnOnError`: Set to `true` to log Shiki loading or highlighting failures.
 
-## Reusing A Highlighter
+### Reusing A Highlighter
 
 If you already load Shiki yourself, pass a highlighter:
 
@@ -75,7 +80,7 @@ If you already load Shiki yourself, pass a highlighter:
 </script>
 ```
 
-## Styling
+### Styling
 
 Shiki provides token colors and background colors inline. Add CSS only for layout details if needed:
 
