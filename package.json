@@ -19,6 +19,9 @@
   "license": "MIT",
   "author": "sy-records",
   "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
   "publishConfig": {
     "access": "public"
   },
