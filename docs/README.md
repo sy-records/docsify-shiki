@@ -2,7 +2,7 @@
 
 [![](https://data.jsdelivr.com/v1/package/npm/@sy-records/docsify-shiki/badge)](https://www.jsdelivr.com/package/npm/@sy-records/docsify-shiki)
 [![](https://img.shields.io/npm/v/@sy-records/docsify-shiki.svg?style=flat-square)](https://www.npmjs.com/package/@sy-records/docsify-shiki)
-[![](https://img.shields.io/npm/l/@sy-records/docsify-shiki)](https://github.com/sy-records/docsify-shiki/blob/master/LICENSE)
+[![](https://img.shields.io/npm/l/@sy-records/docsify-shiki)](https://github.com/sy-records/docsify-shiki/blob/main/LICENSE)
 [![Test](https://github.com/sy-records/docsify-shiki/actions/workflows/test.yml/badge.svg)](https://github.com/sy-records/docsify-shiki/actions/workflows/test.yml)
 
 A docsify plugin for syntax highlighting with [Shiki](https://shiki.style).
