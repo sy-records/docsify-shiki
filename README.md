@@ -17,8 +17,8 @@ Load docsify and this plugin:
     },
   };
 </script>
-<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/@sy-records/docsify-shiki/dist/index.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify/dist/docsify.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/@sy-records/docsify-shiki@1/dist/index.min.js"></script>
 ```
 
 Then write normal fenced code blocks:
