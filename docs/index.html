@@ -17,7 +17,29 @@
         repo: 'sy-records/docsify-shiki',
         shiki: {
           theme: 'github-dark',
-          url: 'https://esm.sh/shiki@3',
+          load() {
+            return Promise.all([
+              import('https://esm.run/@shikijs/core@3'),
+              import('https://esm.run/@shikijs/engine-javascript@3'),
+              import('https://esm.run/@shikijs/themes@3/github-dark'),
+              import('https://esm.run/@shikijs/langs@3/html'),
+              import('https://esm.run/@shikijs/langs@3/css'),
+              import('https://esm.run/@shikijs/langs@3/javascript'),
+              import('https://esm.run/@shikijs/langs@3/json'),
+              import('https://esm.run/@shikijs/langs@3/bash'),
+              import('https://esm.run/@shikijs/langs@3/typescript'),
+              import('https://esm.run/@shikijs/langs@3/php'),
+              import('https://esm.run/@shikijs/langs@3/markdown'),
+            ]).then(function (modules) {
+              return modules[0].createHighlighterCore({
+                themes: [modules[2].default],
+                langs: modules.slice(3).map(function (mod) {
+                  return mod.default;
+                }),
+                engine: modules[1].createJavaScriptRegexEngine(),
+              });
+            });
+          },
           warnOnError: true,
         },
       };

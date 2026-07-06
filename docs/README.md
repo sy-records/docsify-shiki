@@ -18,7 +18,7 @@ Load docsify and this plugin:
   window.$docsify = {
     shiki: {
       theme: 'github-light',
-      url: 'https://esm.sh/shiki@3',
+      url: 'https://esm.run/shiki@3/bundle/web',
     },
   };
 </script>
@@ -40,7 +40,7 @@ const answer = 42;
 window.$docsify = {
   shiki: {
     theme: 'github-dark',
-    url: 'https://esm.sh/shiki@3',
+    url: 'https://esm.run/shiki@3/bundle/web',
     langs: ['html', 'css', 'javascript', 'typescript', 'bash'],
     warnOnError: true,
   },
@@ -51,8 +51,8 @@ Available options:
 
 - `theme`: Theme passed to `codeToHtml()`. Defaults to `github-light`.
 - `themes`: Themes loaded when the plugin creates a highlighter.
-- `langs`: Languages loaded when the plugin creates a highlighter.
-- `url`: ESM URL imported by the plugin when no highlighter is provided. Defaults to `https://esm.sh/shiki@3`.
+- `langs`: Languages loaded when the plugin creates a highlighter. This does not remove the language importers exposed by a bundled Shiki entry.
+- `url`: ESM URL imported by the plugin when no highlighter is provided. Defaults to `https://esm.run/shiki@3/bundle/web`.
 - `highlighter`: A Shiki highlighter, a promise for one, or a function returning one.
 - `load`: A function returning a Shiki module or highlighter.
 - `defaultLanguage`: Language used when a code block has no language. Defaults to `text`.
@@ -60,13 +60,52 @@ Available options:
 - `transform`: Function called with each highlighted HTML string before it is inserted.
 - `warnOnError`: Set to `true` to log Shiki loading or highlighting failures.
 
+### Best Performance
+
+The default `url` uses Shiki's web bundle, which is lighter than the full
+bundle but still exposes many language and theme importers. For the smallest
+network graph, follow Shiki's best-performance guide and use fine-grained
+modules with the JavaScript regex engine:
+
+```html
+<script>
+  window.$docsify = {
+    shiki: {
+      theme: 'github-dark',
+      load() {
+        return Promise.all([
+          import('https://esm.run/@shikijs/core@3'),
+          import('https://esm.run/@shikijs/engine-javascript@3'),
+          import('https://esm.run/@shikijs/themes@3/github-dark'),
+          import('https://esm.run/@shikijs/langs@3/javascript'),
+          import('https://esm.run/@shikijs/langs@3/typescript'),
+          import('https://esm.run/@shikijs/langs@3/bash'),
+          import('https://esm.run/@shikijs/langs@3/markdown'),
+        ]).then(function (modules) {
+          return modules[0].createHighlighterCore({
+            themes: [modules[2].default],
+            langs: [
+              modules[3].default,
+              modules[4].default,
+              modules[5].default,
+              modules[6].default,
+            ],
+            engine: modules[1].createJavaScriptRegexEngine(),
+          });
+        });
+      },
+    },
+  };
+</script>
+```
+
 ### Reusing A Highlighter
 
 If you already load Shiki yourself, pass a highlighter:
 
 ```html
 <script type="module">
-  import { createHighlighter } from 'https://esm.sh/shiki@3';
+  import { createHighlighter } from 'https://esm.run/shiki@3/bundle/web';
 
   window.$docsify = {
     shiki: {

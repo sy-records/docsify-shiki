@@ -6,7 +6,7 @@
     langs: [],
     theme: 'github-light',
     themes: [],
-    url: 'https://esm.sh/shiki@3',
+    url: 'https://esm.run/shiki@3/bundle/web',
     warnOnError: false,
   };
   var highlighterPromise;

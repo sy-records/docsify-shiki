@@ -1,6 +1,6 @@
 {
   "name": "@sy-records/docsify-shiki",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A docsify plugin for syntax highlighting with Shiki.",
   "keywords": [
     "docsify",
